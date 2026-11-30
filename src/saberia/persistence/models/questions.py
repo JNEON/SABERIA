@@ -170,17 +170,6 @@ class Question(Base):
             "status != 'published' OR explanation IS NOT NULL",
             name="published_requires_explanation",
         ),
-        CheckConstraint(
-            """
-            origin != 'ai_assisted'
-            OR status != 'published'
-            OR (
-                validated_by IS NOT NULL
-                AND validated_at IS NOT NULL
-            )
-            """,
-            name="ai_published_requires_validation",
-        ),
         Index("ix_questions_status", "status"),
         Index("ix_questions_language", "language"),
         Index("ix_questions_competency_id", "competency_id"),
