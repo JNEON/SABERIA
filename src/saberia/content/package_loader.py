@@ -1,4 +1,3 @@
-
 """Carga y validación de paquetes JSON de preguntas de SABERIA."""
 
 import json
@@ -18,12 +17,17 @@ def load_package(path: str | Path) -> dict[str, Any]:
     Esta función no realiza operaciones sobre la base de datos.
     """
     package_path = Path(path)
-
     try:
         content = package_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise
     except UnicodeDecodeError as exc:
         raise PackageLoadError(
             f"El archivo '{package_path}' no tiene una codificación UTF-8 válida."
+        ) from exc
+    except OSError as exc:
+        raise PackageLoadError(
+            f"No se pudo leer el archivo '{package_path}': {exc}"
         ) from exc
 
     try:
@@ -35,17 +39,11 @@ def load_package(path: str | Path) -> dict[str, Any]:
         ) from exc
 
     errors = validate_package(data)
-
     if errors:
-        details = "\n".join(f"- {error}" for error in errors)
+        details = "\\n".join(f"- {error}" for error in errors)
         raise PackageLoadError(
-            f"El paquete '{package_path.name}' tiene errores de validación:\n"
-            f"{details}"
+            f"El paquete '{package_path.name}' tiene errores de validación:\\n{details}"
         )
-
     if not isinstance(data, dict):
-        raise PackageLoadError(
-            "El contenido del paquete debe ser un objeto JSON."
-        )
-
+        raise PackageLoadError("El contenido del paquete debe ser un objeto JSON.")
     return data
