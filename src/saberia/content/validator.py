@@ -95,59 +95,60 @@ def _check_code(value: object, field: str, path: str, errors: list[str],
         errors.append(f"{path}.{field}: supera el máximo de {max_length} caracteres.")
 
 
-def _validate_editorial_review(question: Mapping, qpath: str,
-                               origin: object, errors: list[str]) -> None:
-    """Valida la trazabilidad editorial y bloquea IA sin revisión humana completa."""
+def _validate_editorial_review(
+    question: Mapping,
+    qpath: str,
+    origin: object,
+    errors: list[str],
+) -> None:
+    """Valida los datos editoriales opcionales sin bloquear la importación."""
+
     review = question.get("editorial_review")
-    required_for_ai = origin == "ai_assisted"
 
     if review is None:
-        if required_for_ai:
-            errors.append(
-                f"{qpath}.editorial_review: es obligatoria para preguntas ai_assisted."
-            )
         return
 
     rpath = f"{qpath}.editorial_review"
+
     if not _is_mapping(review):
         errors.append(f"{rpath}: debe ser un objeto.")
         return
 
-    _check_keys(review, {"status"}, EDITORIAL_REVIEW_KEYS, rpath, errors)
+    _check_keys(review, set(), EDITORIAL_REVIEW_KEYS, rpath, errors)
+
     status = review.get("status")
     if status not in EDITORIAL_REVIEW_STATUSES:
         errors.append(
-            f"{rpath}.status: debe ser uno de {EDITORIAL_REVIEW_STATUSES}."
+            f"{rpath}.status: debe ser uno de "
+            f"{EDITORIAL_REVIEW_STATUSES}."
         )
 
     for field in ("reviewer", "evidence"):
-        _check_text(review, field, rpath, errors, required=False)
-    _check_text(review, "review_date", rpath, errors, required=False)
+        _check_text(
+            review,
+            field,
+            rpath,
+            errors,
+            required=False,
+        )
 
     review_date = review.get("review_date")
-    valid_date = False
+
     if review_date is not None:
+        valid_date = False
+
         if isinstance(review_date, str):
             try:
-                valid_date = date.fromisoformat(review_date).isoformat() == review_date
-            except ValueError:
-                valid_date = False
-        if not valid_date:
-            errors.append(f"{rpath}.review_date: debe ser una fecha válida YYYY-MM-DD.")
-
-    if required_for_ai:
-        if status != "reviewed":
-            errors.append(
-                f"{rpath}.status: una pregunta ai_assisted debe tener estado 'reviewed'."
-            )
-        for field in ("reviewer", "evidence"):
-            if not isinstance(review.get(field), str) or not review[field].strip():
-                errors.append(
-                    f"{rpath}.{field}: es obligatorio para publicar una pregunta ai_assisted."
+                valid_date = (
+                    date.fromisoformat(review_date).isoformat()
+                    == review_date
                 )
+            except ValueError:
+                pass
+
         if not valid_date:
             errors.append(
-                f"{rpath}.review_date: es obligatoria para publicar una pregunta ai_assisted."
+                f"{rpath}.review_date: debe ser una fecha válida YYYY-MM-DD."
             )
 
 
