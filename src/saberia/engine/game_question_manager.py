@@ -1,5 +1,7 @@
 """Gestión de preguntas durante una partida de SABERIA."""
 
+import random
+
 from sqlalchemy.orm import Session
 
 from saberia.domain.entities import GameSession, Question
@@ -25,11 +27,14 @@ class GameQuestionManager:
         language: str = "es",
         category_code: str | None = None,
         difficulty: Difficulty | None = None,
+        rng: random.Random | None = None,
     ) -> Question | None:
         """Obtiene y registra la siguiente pregunta de la partida."""
 
         if game_session.is_finished:
-            raise ValueError("No se pueden seleccionar preguntas de una partida finalizada.")
+            raise ValueError(
+                "No se pueden seleccionar preguntas de una partida finalizada."
+            )
 
         question = self.selector.select_question(
             db_session,
@@ -38,6 +43,7 @@ class GameQuestionManager:
             category_code=category_code,
             difficulty=difficulty,
             excluded_question_ids=game_session.asked_question_ids,
+            rng=rng,
         )
 
         if question is None:

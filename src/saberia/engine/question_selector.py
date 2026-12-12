@@ -23,10 +23,12 @@ class QuestionSelector:
         category_code: str | None = None,
         difficulty: Difficulty | None = None,
         excluded_question_ids: set[str] | None = None,
+        rng: random.Random | None = None,
     ) -> Question | None:
         """Selecciona una pregunta publicada y la convierte al dominio."""
 
         excluded_ids = excluded_question_ids or set()
+        generator = rng or random.Random()
 
         candidates = QuestionRepository.list_available(
             session,
@@ -37,12 +39,15 @@ class QuestionSelector:
             excluded_question_ids=tuple(
                 int(question_id) for question_id in excluded_ids
             ),
+            limit=25,
+            randomize=True,
+            rng=generator,
         )
 
         if not candidates:
             return None
 
-        selected = random.choice(candidates)
+        selected = generator.choice(candidates)
 
         options = tuple(
             QuestionOption(

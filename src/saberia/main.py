@@ -1,27 +1,30 @@
-"""Punto de entrada de la aplicación."""
+"""Punto de entrada principal de SABERIA."""
 
 from __future__ import annotations
 
+import os
+import sys
+
 
 def run() -> None:
-    """Abre la ventana de SABERIA.
-
-    Flet se importa aquí (y no al cargar el módulo) para que el resto del
-    proyecto pueda importarse y probarse sin tener Flet instalado.
-    """
-    try:
-        import flet as ft
-    except ImportError as exc:
-        raise SystemExit('Falta Flet. Instala el proyecto con: pip install -e ".[dev]"') from exc
+    """Inicia la aplicación SABERIA en escritorio o en modo web."""
+    import flet as ft
 
     from saberia.ui.app import main as app_main
 
-    # Flet recientes exponen ``ft.run``; las anteriores usan ``ft.app``.
-    runner = getattr(ft, "run", None)
-    if callable(runner):
-        runner(app_main)
+    web_mode = "--web" in sys.argv or os.getenv("SABERIA_WEB") == "1"
+    port = int(os.getenv("SABERIA_PORT", "8550"))
+
+    if hasattr(ft, "run"):
+        if web_mode:
+            ft.run(app_main, view=ft.AppView.WEB_BROWSER, host="0.0.0.0", port=port)
+        else:
+            ft.run(app_main)
     else:
-        ft.app(target=app_main)
+        if web_mode:
+            ft.app(target=app_main, view=ft.AppView.WEB_BROWSER, host="0.0.0.0", port=port)
+        else:
+            ft.app(target=app_main)
 
 
 if __name__ == "__main__":

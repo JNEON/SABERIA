@@ -1,6 +1,6 @@
-
 """Repositorio de preguntas y opciones."""
 
+import random
 from collections.abc import Mapping, Sequence
 
 from sqlalchemy import or_, select
@@ -143,6 +143,28 @@ class QuestionRepository:
         session.flush()
 
         return question
+
+    @staticmethod
+    def list_published_categories(
+        session: Session,
+        *,
+        language: str = "es",
+    ) -> list[Category]:
+        """Devuelve categorías ordenadas que tienen al menos una pregunta publicada."""
+        statement = (
+            select(Category)
+            .join(Category.topics)
+            .join(Topic.competencies)
+            .join(Competency.questions)
+            .where(
+                Question.status == "published",
+                Question.language == language,
+            )
+            .distinct()
+            .order_by(Category.sort_order, Category.name)
+        )
+        return list(session.scalars(statement).all())
+
     @staticmethod
     def list_available(
         session: Session,
@@ -153,6 +175,8 @@ class QuestionRepository:
         difficulty: int | None = None,
         excluded_question_ids: tuple[int, ...] = (),
         limit: int = 100,
+        randomize: bool = False,
+        rng: random.Random | None = None,
     ) -> list[Question]:
         """Consulta preguntas publicadas compatibles con una partida."""
 
@@ -164,6 +188,61 @@ class QuestionRepository:
 
         if limit < 1:
             raise ValueError("El límite debe ser mayor que cero.")
+
+        if difficulty is not None and difficulty not in range(1, 6):
+            raise ValueError("La dificultad debe estar entre 1 y 5.")
+
+        filters = [
+            Question.status == "published",
+            Question.language == language,
+            Question.age_min <= age,
+            or_(
+                Question.age_max.is_(None),
+                Question.age_max >= age,
+            ),
+        ]
+
+        if category_code is not None:
+            filters.append(Category.code == category_code)
+
+        if difficulty is not None:
+            filters.append(Question.difficulty == difficulty)
+
+        if excluded_question_ids:
+            filters.append(Question.id.not_in(excluded_question_ids))
+
+        if randomize:
+            id_stmt = (
+                select(Question.id)
+                .join(Question.competency)
+                .join(Competency.topic)
+                .join(Topic.category)
+                .where(*filters)
+            )
+            candidate_ids = list(session.scalars(id_stmt).all())
+            if not candidate_ids:
+                return []
+            generator = rng or random.Random()
+            chosen_ids = (
+                generator.sample(candidate_ids, k=limit)
+                if len(candidate_ids) > limit
+                else candidate_ids
+            )
+            statement = (
+                select(Question)
+                .options(
+                    selectinload(Question.options),
+                    selectinload(Question.competency)
+                    .selectinload(Competency.topic)
+                    .selectinload(Topic.category),
+                    selectinload(Question.package)
+                    .selectinload(QuestionPackage.source),
+                )
+                .where(Question.id.in_(chosen_ids))
+            )
+            questions = list(session.scalars(statement).unique().all())
+            generator.shuffle(questions)
+            return questions
 
         statement = (
             select(Question)
@@ -178,33 +257,9 @@ class QuestionRepository:
                 selectinload(Question.package)
                 .selectinload(QuestionPackage.source),
             )
-            .where(
-                Question.status == "published",
-                Question.language == language,
-                Question.age_min <= age,
-                or_(
-                    Question.age_max.is_(None),
-                    Question.age_max >= age,
-                ),
-            )
+            .where(*filters)
+            .order_by(Question.id)
+            .limit(limit)
         )
-
-        if category_code is not None:
-            statement = statement.where(Category.code == category_code)
-
-        if difficulty is not None:
-            if difficulty not in range(1, 6):
-                raise ValueError("La dificultad debe estar entre 1 y 5.")
-
-            statement = statement.where(
-                Question.difficulty == difficulty
-            )
-
-        if excluded_question_ids:
-            statement = statement.where(
-                Question.id.not_in(excluded_question_ids)
-            )
-
-        statement = statement.order_by(Question.id).limit(limit)
 
         return list(session.scalars(statement).unique().all())

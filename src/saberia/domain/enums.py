@@ -74,3 +74,11 @@ class AnswerStatus(Enum):
     INCORRECT = "incorrect"
     SKIPPED = "skipped"
     TIMEOUT = "timeout"
+
+
+class GameEndMode(Enum):
+    """Modalidad de cierre configurada para una partida."""
+
+    ROUNDS = "rounds"
+    QUESTIONS_PER_PLAYER = "questions_per_player"
+    FREE = "free"

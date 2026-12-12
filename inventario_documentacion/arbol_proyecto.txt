@@ -1,0 +1,144 @@
+﻿RAIZ: C:\xampp\htdocs\xampp\SABERIA
+CARPETAS: 35
+ARCHIVOS: 105
+
+├── .kilo
+│   ├── agents
+│   │   └── data.md
+│   ├── skills
+│   │   └── jupyter-notebook
+│   │       ├── assets
+│   │       │   ├── experiment-template.ipynb
+│   │       │   └── tutorial-template.ipynb
+│   │       ├── references
+│   │       │   ├── experiment-patterns.md
+│   │       │   ├── manual-editing.md
+│   │       │   ├── notebook-structure.md
+│   │       │   ├── quality-checklist.md
+│   │       │   └── tutorial-patterns.md
+│   │       ├── scripts
+│   │       │   └── new_notebook.py
+│   │       ├── LICENSE
+│   │       └── SKILL.md
+│   └── .gitignore
+├── .vscode
+│   └── settings.json
+├── content
+│   └── README.md
+├── docs
+│   ├── architecture.md
+│   ├── architecture_V1.md
+│   ├── data-model.md
+│   ├── data-model_V1.1.md
+│   ├── data-model-old.md
+│   ├── ESTADO_PROYECTO.md
+│   ├── PLAN_OPERATIVO_MVP.md
+│   ├── question-package-format.md
+│   └── question-package-format_V1.md
+├── migrations
+│   ├── versions
+│   │   ├── 7c367e79f877_initial_schema.py
+│   │   ├── a14c9e62b731_remove_ai_approval_constraint.py
+│   │   └── b6e31a9c42d7_add_round_number_to_game_turns.py
+│   ├── env.py
+│   ├── README.md
+│   └── script.py.mako
+├── scripts
+│   └── probar_game_repository.py
+├── src
+│   ├── saberia
+│   │   ├── analytics
+│   │   │   └── __init__.py
+│   │   ├── assets
+│   │   │   └── README.md
+│   │   ├── config
+│   │   │   ├── __init__.py
+│   │   │   └── settings.py
+│   │   ├── content
+│   │   │   ├── __init__.py
+│   │   │   ├── importer.py
+│   │   │   ├── package_loader.py
+│   │   │   ├── schema.py
+│   │   │   └── validator.py
+│   │   ├── domain
+│   │   │   ├── __init__.py
+│   │   │   ├── entities.py
+│   │   │   ├── enums.py
+│   │   │   ├── game_config.py
+│   │   │   └── rules.py
+│   │   ├── engine
+│   │   │   ├── modes
+│   │   │   │   └── __init__.py
+│   │   │   ├── rules
+│   │   │   │   └── __init__.py
+│   │   │   ├── __init__.py
+│   │   │   ├── answer_processor.py
+│   │   │   ├── game_question_manager.py
+│   │   │   ├── question_selector.py
+│   │   │   ├── score_manager.py
+│   │   │   └── turn_manager.py
+│   │   ├── packages
+│   │   │   ├── examples
+│   │   │   └── __init__.py
+│   │   ├── persistence
+│   │   │   ├── models
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── academic.py
+│   │   │   │   ├── games.py
+│   │   │   │   └── questions.py
+│   │   │   ├── repositories
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── academic_repository.py
+│   │   │   │   ├── game_repository.py
+│   │   │   │   ├── package_repository.py
+│   │   │   │   └── question_repository.py
+│   │   │   ├── __init__.py
+│   │   │   ├── base.py
+│   │   │   └── database.py
+│   │   ├── ui
+│   │   │   ├── components
+│   │   │   │   └── __init__.py
+│   │   │   ├── views
+│   │   │   │   └── __init__.py
+│   │   │   ├── __init__.py
+│   │   │   └── app.py
+│   │   ├── __init__.py
+│   │   ├── __main__.py
+│   │   └── main.py
+│   └── saberia.egg-info
+│       ├── dependency_links.txt
+│       ├── entry_points.txt
+│       ├── PKG-INFO
+│       ├── requires.txt
+│       ├── SOURCES.txt
+│       └── top_level.txt
+├── tests
+│   ├── fixtures
+│   │   └── paquete_prueba.json
+│   ├── test_content.py
+│   ├── test_database.py
+│   ├── test_domain.py
+│   ├── test_package_loader.py
+│   ├── test_persistence_integration.py
+│   ├── test_project_config.py
+│   ├── test_rules.py
+│   ├── test_score_manager.py
+│   ├── test_settings.py
+│   ├── test_turn_manager.py
+│   └── test_ui_smoke.py
+├── tools
+│   └── README.md
+├── .env
+├── .env.example
+├── .gitignore
+├── alembic.ini
+├── catalogar_python.py
+├── generar_inventario.ps1
+├── IMPLEMENTACION.md
+├── migration_preview.sql
+├── probar_partida.py
+├── probar_respuestas.py
+├── probar_selector.py
+├── publicar_pruebas.py
+├── pyproject.toml
+└── README.md

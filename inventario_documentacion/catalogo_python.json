@@ -1,0 +1,3111 @@
+[
+  {
+    "file": ".kilo\\skills\\jupyter-notebook\\scripts\\new_notebook.py",
+    "lines": 41,
+    "imports": [
+      "argparse",
+      "json",
+      "pathlib",
+      "re",
+      "secrets"
+    ],
+    "symbols": [
+      {
+        "name": "slugify",
+        "kind": "function",
+        "line": 10,
+        "end_line": 12,
+        "signature": "value",
+        "docstring": ""
+      },
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 15,
+        "end_line": 37,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "catalogar_python.py",
+    "lines": 25,
+    "imports": [
+      "argparse",
+      "ast",
+      "json",
+      "pathlib"
+    ],
+    "symbols": [
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 4,
+        "end_line": 24,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "migrations\\env.py",
+    "lines": 97,
+    "imports": [
+      "alembic",
+      "logging.config",
+      "pathlib",
+      "saberia.config.settings",
+      "saberia.persistence.base",
+      "saberia.persistence.database",
+      "saberia.persistence.models",
+      "sqlalchemy"
+    ],
+    "symbols": [
+      {
+        "name": "get_database_configuration",
+        "kind": "function",
+        "line": 29,
+        "end_line": 42,
+        "signature": "",
+        "docstring": "Carga la configuración y construye la URL de conexión."
+      },
+      {
+        "name": "run_migrations_offline",
+        "kind": "function",
+        "line": 49,
+        "end_line": 63,
+        "signature": "",
+        "docstring": "Genera SQL de migraciones sin establecer conexión con el servidor."
+      },
+      {
+        "name": "run_migrations_online",
+        "kind": "function",
+        "line": 66,
+        "end_line": 91,
+        "signature": "",
+        "docstring": "Ejecuta migraciones mediante una conexión real."
+      }
+    ]
+  },
+  {
+    "file": "migrations\\versions\\7c367e79f877_initial_schema.py",
+    "lines": 368,
+    "imports": [
+      "alembic",
+      "collections.abc",
+      "sqlalchemy",
+      "sqlalchemy.dialects"
+    ],
+    "symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "line": 22,
+        "end_line": 340,
+        "signature": "",
+        "docstring": "Upgrade schema."
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "line": 344,
+        "end_line": 367,
+        "signature": "",
+        "docstring": "Downgrade schema."
+      }
+    ]
+  },
+  {
+    "file": "migrations\\versions\\a14c9e62b731_remove_ai_approval_constraint.py",
+    "lines": 38,
+    "imports": [
+      "alembic"
+    ],
+    "symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "line": 16,
+        "end_line": 22,
+        "signature": "",
+        "docstring": "Permite publicar contenido AI-assisted previamente aprobado."
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "line": 25,
+        "end_line": 38,
+        "signature": "",
+        "docstring": "Restaura la exigencia anterior de validación registrada."
+      }
+    ]
+  },
+  {
+    "file": "migrations\\versions\\b6e31a9c42d7_add_round_number_to_game_turns.py",
+    "lines": 46,
+    "imports": [
+      "alembic",
+      "sqlalchemy",
+      "sqlalchemy.dialects"
+    ],
+    "symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "line": 17,
+        "end_line": 40,
+        "signature": "",
+        "docstring": "Añade el número de ronda a cada turno histórico."
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "line": 43,
+        "end_line": 46,
+        "signature": "",
+        "docstring": "Retira el número de ronda y su índice."
+      }
+    ]
+  },
+  {
+    "file": "probar_partida.py",
+    "lines": 51,
+    "imports": [
+      "saberia.config.settings",
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.engine.game_question_manager",
+      "saberia.persistence.database"
+    ],
+    "symbols": [
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 12,
+        "end_line": 47,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "probar_respuestas.py",
+    "lines": 123,
+    "imports": [
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.engine.answer_processor",
+      "saberia.engine.score_manager"
+    ],
+    "symbols": [
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 8,
+        "end_line": 119,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "probar_selector.py",
+    "lines": 60,
+    "imports": [
+      "saberia.config.settings",
+      "saberia.domain.enums",
+      "saberia.engine.question_selector",
+      "saberia.persistence.database"
+    ],
+    "symbols": [
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 11,
+        "end_line": 56,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "publicar_pruebas.py",
+    "lines": 29,
+    "imports": [
+      "saberia.config.settings",
+      "saberia.persistence.database",
+      "saberia.persistence.repositories.question_repository"
+    ],
+    "symbols": [
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 12,
+        "end_line": 25,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "scripts\\probar_game_repository.py",
+    "lines": 175,
+    "imports": [
+      "saberia.config.settings",
+      "saberia.persistence.database",
+      "saberia.persistence.models.questions",
+      "saberia.persistence.repositories.game_repository",
+      "sqlalchemy",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "buscar_pregunta_con_dos_opciones",
+        "kind": "function",
+        "line": 13,
+        "end_line": 48,
+        "signature": "session",
+        "docstring": "Busca una pregunta publicada con una opción correcta y otra incorrecta."
+      },
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 51,
+        "end_line": 171,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\__init__.py",
+    "lines": 3,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\__main__.py",
+    "lines": 6,
+    "imports": [
+      "saberia.main"
+    ],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\analytics\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\config\\__init__.py",
+    "lines": 0,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\config\\settings.py",
+    "lines": 137,
+    "imports": [
+      "__future__",
+      "collections.abc",
+      "dataclasses",
+      "os",
+      "pathlib",
+      "re"
+    ],
+    "symbols": [
+      {
+        "name": "SettingsError",
+        "kind": "class",
+        "line": 26,
+        "end_line": 27,
+        "signature": "",
+        "docstring": "La configuración es inválida. El mensaje nunca contiene contraseñas."
+      },
+      {
+        "name": "Settings",
+        "kind": "class",
+        "line": 31,
+        "end_line": 39,
+        "signature": "",
+        "docstring": "Configuración de conexión a MySQL (única configuración de esta fase)."
+      },
+      {
+        "name": "parse_env_file",
+        "kind": "function",
+        "line": 42,
+        "end_line": 70,
+        "signature": "path: Path",
+        "docstring": "Lee un archivo ``.env`` sencillo (``CLAVE=valor``). Si no existe, devuelve ``{}``.\n\nAdmite comentarios con ``#``, el prefijo ``export`` y valores entre comillas\nsimples o dobles. En valores sin comillas, `` #`` inicia un comentario."
+      },
+      {
+        "name": "load_settings",
+        "kind": "function",
+        "line": 73,
+        "end_line": 137,
+        "signature": "env: Mapping[str, str] | None=None, env_file: Path | str | None=DEFAULT_ENV_FILE",
+        "docstring": "Construye la configuración o lanza ``SettingsError`` con todos los problemas.\n\n``env`` permite inyectar un entorno (por defecto ``os.environ``) y\n``env_file=None`` desactiva la lectura del archivo ``.env``."
+      },
+      {
+        "name": "read_text",
+        "kind": "function",
+        "line": 91,
+        "end_line": 100,
+        "signature": "name: str, default: str",
+        "docstring": ""
+      },
+      {
+        "name": "read_int",
+        "kind": "function",
+        "line": 102,
+        "end_line": 114,
+        "signature": "name: str, default: int, minimum: int, maximum: int",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\content\\__init__.py",
+    "lines": 14,
+    "imports": [
+      "saberia.content.importer",
+      "saberia.content.package_loader",
+      "saberia.content.validator"
+    ],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\content\\importer.py",
+    "lines": 194,
+    "imports": [
+      "collections.abc",
+      "dataclasses",
+      "hashlib",
+      "json",
+      "pathlib",
+      "saberia.content.package_loader",
+      "saberia.persistence.database",
+      "saberia.persistence.repositories.academic_repository",
+      "saberia.persistence.repositories.package_repository",
+      "saberia.persistence.repositories.question_repository",
+      "sqlalchemy.orm",
+      "typing"
+    ],
+    "symbols": [
+      {
+        "name": "ImportResult",
+        "kind": "class",
+        "line": 27,
+        "end_line": 35,
+        "signature": "",
+        "docstring": "Resultado de una importación de preguntas."
+      },
+      {
+        "name": "_calculate_hash",
+        "kind": "function",
+        "line": 38,
+        "end_line": 48,
+        "signature": "data: Mapping[str, Any]",
+        "docstring": "Calcula un SHA-256 estable para el contenido JSON."
+      },
+      {
+        "name": "_import_taxonomy",
+        "kind": "function",
+        "line": 51,
+        "end_line": 91,
+        "signature": "session: Session, taxonomy: Mapping[str, Any]",
+        "docstring": "Registra o reutiliza la taxonomía y devuelve los IDs de competencias."
+      },
+      {
+        "name": "import_package",
+        "kind": "function",
+        "line": 94,
+        "end_line": 194,
+        "signature": "path: str | Path, session_factory: Any",
+        "docstring": "Valida e importa un paquete JSON en una única transacción.\n\nSi el paquete y su versión ya existen con el mismo contenido,\ndevuelve un resultado sin duplicar preguntas.\n\nSi ocurre cualquier error durante la importación, session_scope\nrevierte todos los cambios."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\content\\package_loader.py",
+    "lines": 49,
+    "imports": [
+      ".validator",
+      "json",
+      "pathlib",
+      "typing"
+    ],
+    "symbols": [
+      {
+        "name": "PackageLoadError",
+        "kind": "class",
+        "line": 10,
+        "end_line": 11,
+        "signature": "",
+        "docstring": "Error al leer o validar un paquete de preguntas."
+      },
+      {
+        "name": "load_package",
+        "kind": "function",
+        "line": 14,
+        "end_line": 49,
+        "signature": "path: str | Path",
+        "docstring": "Lee un paquete JSON, valida su estructura y devuelve sus datos.\n\nEsta función no realiza operaciones sobre la base de datos."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\content\\schema.py",
+    "lines": 130,
+    "imports": [
+      "typing"
+    ],
+    "symbols": [
+      {
+        "name": "PackageMetadata",
+        "kind": "class",
+        "line": 48,
+        "end_line": 52,
+        "signature": "",
+        "docstring": "Identificación y versión del paquete."
+      },
+      {
+        "name": "SourceMetadata",
+        "kind": "class",
+        "line": 55,
+        "end_line": 61,
+        "signature": "",
+        "docstring": "Procedencia y condiciones de uso del contenido."
+      },
+      {
+        "name": "CompetencyDefinition",
+        "kind": "class",
+        "line": 64,
+        "end_line": 68,
+        "signature": "",
+        "docstring": "Definición de una competencia."
+      },
+      {
+        "name": "TopicDefinition",
+        "kind": "class",
+        "line": 71,
+        "end_line": 76,
+        "signature": "",
+        "docstring": "Definición de un tema y sus competencias."
+      },
+      {
+        "name": "CategoryDefinition",
+        "kind": "class",
+        "line": 79,
+        "end_line": 83,
+        "signature": "",
+        "docstring": "Definición de una categoría y sus temas."
+      },
+      {
+        "name": "TaxonomyDefinition",
+        "kind": "class",
+        "line": 86,
+        "end_line": 88,
+        "signature": "",
+        "docstring": "Taxonomía académica incluida en el paquete."
+      },
+      {
+        "name": "QuestionOptionData",
+        "kind": "class",
+        "line": 91,
+        "end_line": 94,
+        "signature": "",
+        "docstring": "Opción de respuesta de una pregunta."
+      },
+      {
+        "name": "EditorialReviewData",
+        "kind": "class",
+        "line": 97,
+        "end_line": 102,
+        "signature": "",
+        "docstring": "Evidencia de revisión editorial humana."
+      },
+      {
+        "name": "QuestionData",
+        "kind": "class",
+        "line": 105,
+        "end_line": 121,
+        "signature": "",
+        "docstring": "Contenido de una pregunta."
+      },
+      {
+        "name": "QuestionPackageData",
+        "kind": "class",
+        "line": 124,
+        "end_line": 130,
+        "signature": "",
+        "docstring": "Estructura completa de un paquete importable."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\content\\validator.py",
+    "lines": 374,
+    "imports": [
+      "collections.abc",
+      "datetime",
+      "re",
+      "saberia.content.schema",
+      "uuid"
+    ],
+    "symbols": [
+      {
+        "name": "_is_mapping",
+        "kind": "function",
+        "line": 37,
+        "end_line": 39,
+        "signature": "value: object",
+        "docstring": "Comprueba si un valor es un objeto tipo diccionario."
+      },
+      {
+        "name": "_check_keys",
+        "kind": "function",
+        "line": 42,
+        "end_line": 48,
+        "signature": "value: Mapping, required: set[str], allowed: set[str], path: str, errors: list[str]",
+        "docstring": "Comprueba campos obligatorios y campos no reconocidos."
+      },
+      {
+        "name": "_check_text",
+        "kind": "function",
+        "line": 51,
+        "end_line": 70,
+        "signature": "value: object, field: str, path: str, errors: list[str], *, required: bool=True",
+        "docstring": "Valida un campo de texto y su longitud máxima."
+      },
+      {
+        "name": "_check_optional_text",
+        "kind": "function",
+        "line": 73,
+        "end_line": 84,
+        "signature": "value: Mapping, field: str, limit_field: str, path: str, errors: list[str]",
+        "docstring": "Valida un campo de texto opcional."
+      },
+      {
+        "name": "_check_code",
+        "kind": "function",
+        "line": 87,
+        "end_line": 95,
+        "signature": "value: object, field: str, path: str, errors: list[str], max_length: int",
+        "docstring": "Valida un código identificador."
+      },
+      {
+        "name": "_validate_editorial_review",
+        "kind": "function",
+        "line": 98,
+        "end_line": 152,
+        "signature": "question: Mapping, qpath: str, origin: object, errors: list[str]",
+        "docstring": "Valida los datos editoriales opcionales sin bloquear la importación."
+      },
+      {
+        "name": "validate_package",
+        "kind": "function",
+        "line": 155,
+        "end_line": 374,
+        "signature": "data: object",
+        "docstring": "Valida un paquete; una lista vacía indica que superó las validaciones."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\domain\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\domain\\entities.py",
+    "lines": 247,
+    "imports": [
+      "dataclasses",
+      "datetime",
+      "saberia.domain.enums",
+      "saberia.domain.game_config"
+    ],
+    "symbols": [
+      {
+        "name": "Player",
+        "kind": "class",
+        "line": 11,
+        "end_line": 30,
+        "signature": "",
+        "docstring": "Representa a un participante del juego."
+      },
+      {
+        "name": "__post_init__",
+        "kind": "function",
+        "line": 18,
+        "end_line": 25,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "age_group",
+        "kind": "function",
+        "line": 28,
+        "end_line": 30,
+        "signature": "self",
+        "docstring": "Devuelve el grupo de edad del participante."
+      },
+      {
+        "name": "QuestionOption",
+        "kind": "class",
+        "line": 34,
+        "end_line": 45,
+        "signature": "",
+        "docstring": "Representa una opción de respuesta de una pregunta."
+      },
+      {
+        "name": "__post_init__",
+        "kind": "function",
+        "line": 40,
+        "end_line": 45,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "Question",
+        "kind": "class",
+        "line": 49,
+        "end_line": 109,
+        "signature": "",
+        "docstring": "Representa una pregunta del banco educativo."
+      },
+      {
+        "name": "__post_init__",
+        "kind": "function",
+        "line": 65,
+        "end_line": 102,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "is_allowed_for_age",
+        "kind": "function",
+        "line": 104,
+        "end_line": 109,
+        "signature": "self, age: int",
+        "docstring": "Indica si la pregunta está permitida para una edad determinada."
+      },
+      {
+        "name": "AnswerRecord",
+        "kind": "class",
+        "line": 113,
+        "end_line": 145,
+        "signature": "",
+        "docstring": "Registra el resultado de un participante ante una pregunta."
+      },
+      {
+        "name": "__post_init__",
+        "kind": "function",
+        "line": 124,
+        "end_line": 145,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "GameSession",
+        "kind": "class",
+        "line": 149,
+        "end_line": 247,
+        "signature": "",
+        "docstring": "Representa una partida y controla preguntas, turnos y rondas."
+      },
+      {
+        "name": "__post_init__",
+        "kind": "function",
+        "line": 164,
+        "end_line": 180,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "current_player_id",
+        "kind": "function",
+        "line": 183,
+        "end_line": 184,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "is_round_ready_to_save",
+        "kind": "function",
+        "line": 187,
+        "end_line": 188,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "is_finished",
+        "kind": "function",
+        "line": 191,
+        "end_line": 192,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "limit_reached",
+        "kind": "function",
+        "line": 195,
+        "end_line": 203,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "register_question",
+        "kind": "function",
+        "line": 205,
+        "end_line": 211,
+        "signature": "self, question_id: str",
+        "docstring": "Registra una pregunta e impide que se repita en la partida."
+      },
+      {
+        "name": "register_completed_turn",
+        "kind": "function",
+        "line": 213,
+        "end_line": 229,
+        "signature": "self, player_id: str",
+        "docstring": "Registra el turno del jugador actual dentro de la ronda."
+      },
+      {
+        "name": "save_round",
+        "kind": "function",
+        "line": 231,
+        "end_line": 241,
+        "signature": "self",
+        "docstring": "Confirma la ronda completa y prepara la siguiente."
+      },
+      {
+        "name": "finish",
+        "kind": "function",
+        "line": 243,
+        "end_line": 247,
+        "signature": "self",
+        "docstring": "Finaliza la partida manualmente."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\domain\\enums.py",
+    "lines": 84,
+    "imports": [
+      "enum"
+    ],
+    "symbols": [
+      {
+        "name": "AgeGroup",
+        "kind": "class",
+        "line": 6,
+        "end_line": 38,
+        "signature": "",
+        "docstring": "Rangos de edad admitidos para los participantes."
+      },
+      {
+        "name": "label",
+        "kind": "function",
+        "line": 17,
+        "end_line": 18,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "min_age",
+        "kind": "function",
+        "line": 21,
+        "end_line": 22,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "max_age",
+        "kind": "function",
+        "line": 25,
+        "end_line": 26,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "from_age",
+        "kind": "function",
+        "line": 29,
+        "end_line": 38,
+        "signature": "cls, age: int",
+        "docstring": "Obtiene el rango correspondiente a una edad."
+      },
+      {
+        "name": "Difficulty",
+        "kind": "class",
+        "line": 41,
+        "end_line": 60,
+        "signature": "",
+        "docstring": "Dificultad de las preguntas, independiente de la edad."
+      },
+      {
+        "name": "label",
+        "kind": "function",
+        "line": 51,
+        "end_line": 60,
+        "signature": "self",
+        "docstring": "Nombre del nivel de dificultad en español."
+      },
+      {
+        "name": "QuestionType",
+        "kind": "class",
+        "line": 63,
+        "end_line": 67,
+        "signature": "",
+        "docstring": "Modalidades de preguntas admitidas."
+      },
+      {
+        "name": "AnswerStatus",
+        "kind": "class",
+        "line": 70,
+        "end_line": 76,
+        "signature": "",
+        "docstring": "Resultado de la participación ante una pregunta."
+      },
+      {
+        "name": "GameEndMode",
+        "kind": "class",
+        "line": 79,
+        "end_line": 84,
+        "signature": "",
+        "docstring": "Modalidad de cierre configurada para una partida."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\domain\\game_config.py",
+    "lines": 32,
+    "imports": [
+      "dataclasses",
+      "saberia.domain.enums"
+    ],
+    "symbols": [
+      {
+        "name": "GameConfig",
+        "kind": "class",
+        "line": 9,
+        "end_line": 32,
+        "signature": "",
+        "docstring": "Define cómo se controla la duración de una partida.\n\nPara ROUNDS, target indica el número de rondas completas.\nPara QUESTIONS_PER_PLAYER, target indica las preguntas por jugador.\nPara FREE, target debe ser None y la partida termina manualmente."
+      },
+      {
+        "name": "__post_init__",
+        "kind": "function",
+        "line": 20,
+        "end_line": 32,
+        "signature": "self",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\domain\\rules.py",
+    "lines": 104,
+    "imports": [
+      "collections.abc",
+      "dataclasses",
+      "saberia.domain.entities",
+      "saberia.domain.enums"
+    ],
+    "symbols": [
+      {
+        "name": "CompetencyAssessment",
+        "kind": "class",
+        "line": 19,
+        "end_line": 25,
+        "signature": "",
+        "docstring": "Resultado de la evaluación del desempeño en una competencia."
+      },
+      {
+        "name": "ensure_question_allowed",
+        "kind": "function",
+        "line": 28,
+        "end_line": 34,
+        "signature": "player: Player, question: Question",
+        "docstring": "Impide asignar preguntas fuera del rango de edad del participante."
+      },
+      {
+        "name": "evaluate_answer",
+        "kind": "function",
+        "line": 37,
+        "end_line": 50,
+        "signature": "question: Question, selected_option_id: str",
+        "docstring": "Determina si la opción seleccionada es correcta o incorrecta."
+      },
+      {
+        "name": "calculate_score",
+        "kind": "function",
+        "line": 53,
+        "end_line": 61,
+        "signature": "status: AnswerStatus",
+        "docstring": "Calcula los puntos obtenidos según el resultado de la pregunta."
+      },
+      {
+        "name": "is_evaluable_answer",
+        "kind": "function",
+        "line": 64,
+        "end_line": 66,
+        "signature": "record: AnswerRecord",
+        "docstring": "Indica si una respuesta puede utilizarse para evaluar competencias."
+      },
+      {
+        "name": "assess_competency",
+        "kind": "function",
+        "line": 69,
+        "end_line": 104,
+        "signature": "records: Iterable[AnswerRecord]",
+        "docstring": "Evalúa el desempeño de una competencia según sus respuestas registradas.\n\nLos registros recibidos deben corresponder a una misma competencia.\nLas respuestas omitidas, agotadas o contestadas con pista se excluyen."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\engine\\__init__.py",
+    "lines": 2,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\engine\\answer_processor.py",
+    "lines": 68,
+    "imports": [
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.domain.rules"
+    ],
+    "symbols": [
+      {
+        "name": "AnswerProcessor",
+        "kind": "class",
+        "line": 8,
+        "end_line": 68,
+        "signature": "",
+        "docstring": "Procesa respuestas y genera sus respectivos registros."
+      },
+      {
+        "name": "process_selection",
+        "kind": "function",
+        "line": 11,
+        "end_line": 32,
+        "signature": "self, player: Player, question: Question, selected_option_id: str, elapsed_seconds: float, used_hint: bool=False",
+        "docstring": "Procesa una opción seleccionada por el participante."
+      },
+      {
+        "name": "process_skip",
+        "kind": "function",
+        "line": 34,
+        "end_line": 50,
+        "signature": "self, player: Player, question: Question, elapsed_seconds: float",
+        "docstring": "Registra una pregunta omitida."
+      },
+      {
+        "name": "process_timeout",
+        "kind": "function",
+        "line": 52,
+        "end_line": 68,
+        "signature": "self, player: Player, question: Question, elapsed_seconds: float",
+        "docstring": "Registra una pregunta cuyo tiempo se agotó."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\engine\\game_question_manager.py",
+    "lines": 48,
+    "imports": [
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.engine.question_selector",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "GameQuestionManager",
+        "kind": "class",
+        "line": 10,
+        "end_line": 48,
+        "signature": "",
+        "docstring": "Coordina la selección y el registro de preguntas de una partida."
+      },
+      {
+        "name": "__init__",
+        "kind": "function",
+        "line": 13,
+        "end_line": 17,
+        "signature": "self, selector: QuestionSelector | None=None",
+        "docstring": ""
+      },
+      {
+        "name": "get_next_question",
+        "kind": "function",
+        "line": 19,
+        "end_line": 48,
+        "signature": "self, db_session: Session, game_session: GameSession, *, age: int, language: str='es', category_code: str | None=None, difficulty: Difficulty | None=None",
+        "docstring": "Obtiene y registra la siguiente pregunta de la partida."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\engine\\modes\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\engine\\question_selector.py",
+    "lines": 75,
+    "imports": [
+      "random",
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.persistence.repositories.question_repository",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "QuestionSelector",
+        "kind": "class",
+        "line": 14,
+        "end_line": 75,
+        "signature": "",
+        "docstring": "Selecciona preguntas compatibles con el participante."
+      },
+      {
+        "name": "select_question",
+        "kind": "function",
+        "line": 18,
+        "end_line": 75,
+        "signature": "session: Session, *, age: int, language: str='es', category_code: str | None=None, difficulty: Difficulty | None=None, excluded_question_ids: set[str] | None=None",
+        "docstring": "Selecciona una pregunta publicada y la convierte al dominio."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\engine\\rules\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\engine\\score_manager.py",
+    "lines": 66,
+    "imports": [
+      "dataclasses",
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.domain.rules"
+    ],
+    "symbols": [
+      {
+        "name": "PlayerScoreSummary",
+        "kind": "class",
+        "line": 11,
+        "end_line": 20,
+        "signature": "",
+        "docstring": "Resumen de rendimiento de un participante en la partida."
+      },
+      {
+        "name": "ScoreManager",
+        "kind": "class",
+        "line": 23,
+        "end_line": 66,
+        "signature": "",
+        "docstring": "Controla puntuaciones, respuestas y ayudas de cada participante."
+      },
+      {
+        "name": "__init__",
+        "kind": "function",
+        "line": 26,
+        "end_line": 29,
+        "signature": "self, player_ids: tuple[str, ...]=()",
+        "docstring": ""
+      },
+      {
+        "name": "register_answer",
+        "kind": "function",
+        "line": 31,
+        "end_line": 40,
+        "signature": "self, record: AnswerRecord",
+        "docstring": ""
+      },
+      {
+        "name": "get_score",
+        "kind": "function",
+        "line": 42,
+        "end_line": 43,
+        "signature": "self, player_id: str",
+        "docstring": ""
+      },
+      {
+        "name": "get_all_scores",
+        "kind": "function",
+        "line": 45,
+        "end_line": 46,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "get_player_summary",
+        "kind": "function",
+        "line": 48,
+        "end_line": 58,
+        "signature": "self, player_id: str",
+        "docstring": ""
+      },
+      {
+        "name": "get_all_summaries",
+        "kind": "function",
+        "line": 60,
+        "end_line": 62,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "records",
+        "kind": "function",
+        "line": 65,
+        "end_line": 66,
+        "signature": "self",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\engine\\turn_manager.py",
+    "lines": 37,
+    "imports": [
+      "saberia.domain.entities"
+    ],
+    "symbols": [
+      {
+        "name": "TurnManager",
+        "kind": "class",
+        "line": 6,
+        "end_line": 37,
+        "signature": "",
+        "docstring": "Orquesta el avance de participantes y el cierre de rondas."
+      },
+      {
+        "name": "get_current_player_id",
+        "kind": "function",
+        "line": 9,
+        "end_line": 11,
+        "signature": "self, game: GameSession",
+        "docstring": ""
+      },
+      {
+        "name": "complete_turn",
+        "kind": "function",
+        "line": 13,
+        "end_line": 17,
+        "signature": "self, game: GameSession, player_id: str",
+        "docstring": "Marca el turno como completado y devuelve si la ronda está lista."
+      },
+      {
+        "name": "save_round",
+        "kind": "function",
+        "line": 19,
+        "end_line": 27,
+        "signature": "self, game: GameSession",
+        "docstring": "Guarda lógicamente la ronda y devuelve si se alcanzó el límite.\n\nLa persistencia física en MariaDB se implementará en el repositorio\nde partidas; este método actualiza el estado de dominio."
+      },
+      {
+        "name": "finish_game",
+        "kind": "function",
+        "line": 29,
+        "end_line": 32,
+        "signature": "self, game: GameSession",
+        "docstring": "Finaliza manualmente una partida, incluso si la ronda está abierta."
+      },
+      {
+        "name": "_ensure_active",
+        "kind": "function",
+        "line": 35,
+        "end_line": 37,
+        "signature": "game: GameSession",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\main.py",
+    "lines": 28,
+    "imports": [
+      "__future__",
+      "flet",
+      "saberia.ui.app"
+    ],
+    "symbols": [
+      {
+        "name": "run",
+        "kind": "function",
+        "line": 6,
+        "end_line": 24,
+        "signature": "",
+        "docstring": "Abre la ventana de SABERIA.\n\nFlet se importa aquí (y no al cargar el módulo) para que el resto del\nproyecto pueda importarse y probarse sin tener Flet instalado."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\packages\\__init__.py",
+    "lines": 0,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\persistence\\__init__.py",
+    "lines": 0,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\persistence\\base.py",
+    "lines": 18,
+    "imports": [
+      "sqlalchemy",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "Base",
+        "kind": "class",
+        "line": 15,
+        "end_line": 18,
+        "signature": "",
+        "docstring": "Clase base de todos los modelos de persistencia."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\database.py",
+    "lines": 245,
+    "imports": [
+      "__future__",
+      "collections.abc",
+      "contextlib",
+      "dataclasses",
+      "enum",
+      "logging",
+      "re",
+      "saberia.config.settings",
+      "sqlalchemy",
+      "sqlalchemy.engine",
+      "sqlalchemy.orm",
+      "typing"
+    ],
+    "symbols": [
+      {
+        "name": "ErrorKind",
+        "kind": "class",
+        "line": 31,
+        "end_line": 37,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "ConnectionResult",
+        "kind": "class",
+        "line": 41,
+        "end_line": 47,
+        "signature": "",
+        "docstring": "Resultado de la comprobación de conexión."
+      },
+      {
+        "name": "parse_mysql_version",
+        "kind": "function",
+        "line": 50,
+        "end_line": 55,
+        "signature": "raw: str",
+        "docstring": "Extrae la versión numérica de MySQL o MariaDB."
+      },
+      {
+        "name": "build_url",
+        "kind": "function",
+        "line": 58,
+        "end_line": 70,
+        "signature": "settings: Settings",
+        "docstring": "Construye la URL SQLAlchemy sin exponer la contraseña."
+      },
+      {
+        "name": "create_engine_from_settings",
+        "kind": "function",
+        "line": 73,
+        "end_line": 81,
+        "signature": "settings: Settings",
+        "docstring": "Crea un motor SQLAlchemy con la configuración de SABERIA."
+      },
+      {
+        "name": "create_session_factory",
+        "kind": "function",
+        "line": 84,
+        "end_line": 92,
+        "signature": "engine: Any",
+        "docstring": "Crea una fábrica de sesiones asociada al motor o conexión recibida."
+      },
+      {
+        "name": "session_scope",
+        "kind": "function",
+        "line": 96,
+        "end_line": 112,
+        "signature": "session_factory: Any",
+        "docstring": "Administra una sesión y su transacción.\n\nConfirma si el bloque termina correctamente.\nRevierte si ocurre una excepción.\nCierra siempre la sesión."
+      },
+      {
+        "name": "fetch_server_version",
+        "kind": "function",
+        "line": 115,
+        "end_line": 125,
+        "signature": "settings: Settings",
+        "docstring": "Abre una conexión de prueba y devuelve SELECT VERSION()."
+      },
+      {
+        "name": "check_connection",
+        "kind": "function",
+        "line": 128,
+        "end_line": 149,
+        "signature": "settings: Settings, fetch_version: Callable[[Settings], str] | None=None",
+        "docstring": "Comprueba conexión, existencia de BD y versión compatible."
+      },
+      {
+        "name": "_mysql_error_code",
+        "kind": "function",
+        "line": 152,
+        "end_line": 159,
+        "signature": "exc: BaseException",
+        "docstring": ""
+      },
+      {
+        "name": "_failure_from_exception",
+        "kind": "function",
+        "line": 162,
+        "end_line": 205,
+        "signature": "exc: BaseException, settings: Settings",
+        "docstring": ""
+      },
+      {
+        "name": "_evaluate_version",
+        "kind": "function",
+        "line": 208,
+        "end_line": 245,
+        "signature": "raw_version: str",
+        "docstring": "Valida la versión mínima de MySQL o MariaDB."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\models\\__init__.py",
+    "lines": 35,
+    "imports": [
+      "saberia.persistence.models.academic",
+      "saberia.persistence.models.games",
+      "saberia.persistence.models.questions"
+    ],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\persistence\\models\\academic.py",
+    "lines": 169,
+    "imports": [
+      "saberia.persistence.base",
+      "saberia.persistence.models.questions",
+      "sqlalchemy",
+      "sqlalchemy.dialects.mysql",
+      "sqlalchemy.orm",
+      "typing"
+    ],
+    "symbols": [
+      {
+        "name": "Category",
+        "kind": "class",
+        "line": 19,
+        "end_line": 51,
+        "signature": "",
+        "docstring": "Asignatura o categoría académica."
+      },
+      {
+        "name": "Topic",
+        "kind": "class",
+        "line": 54,
+        "end_line": 113,
+        "signature": "",
+        "docstring": "Tema perteneciente a una asignatura."
+      },
+      {
+        "name": "Competency",
+        "kind": "class",
+        "line": 116,
+        "end_line": 169,
+        "signature": "",
+        "docstring": "Competencia asociada a un tema académico."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\models\\games.py",
+    "lines": 513,
+    "imports": [
+      "datetime",
+      "saberia.persistence.base",
+      "saberia.persistence.models.questions",
+      "sqlalchemy",
+      "sqlalchemy.dialects.mysql",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "Player",
+        "kind": "class",
+        "line": 27,
+        "end_line": 84,
+        "signature": "",
+        "docstring": "Participante registrado en SABERIA."
+      },
+      {
+        "name": "Game",
+        "kind": "class",
+        "line": 87,
+        "end_line": 164,
+        "signature": "",
+        "docstring": "Partida de SABERIA."
+      },
+      {
+        "name": "GamePlayer",
+        "kind": "class",
+        "line": 167,
+        "end_line": 281,
+        "signature": "",
+        "docstring": "Participante y configuración individual dentro de una partida."
+      },
+      {
+        "name": "GameTurn",
+        "kind": "class",
+        "line": 284,
+        "end_line": 448,
+        "signature": "",
+        "docstring": "Registro histórico de una pregunta presentada durante una partida."
+      },
+      {
+        "name": "TurnSwap",
+        "kind": "class",
+        "line": 451,
+        "end_line": 513,
+        "signature": "",
+        "docstring": "Registro de preguntas sustituidas durante un turno."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\models\\questions.py",
+    "lines": 379,
+    "imports": [
+      "datetime",
+      "saberia.persistence.base",
+      "saberia.persistence.models.academic",
+      "sqlalchemy",
+      "sqlalchemy.dialects.mysql",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "QuestionSource",
+        "kind": "class",
+        "line": 26,
+        "end_line": 65,
+        "signature": "",
+        "docstring": "Fuente de origen de una colección de preguntas."
+      },
+      {
+        "name": "QuestionPackage",
+        "kind": "class",
+        "line": 68,
+        "end_line": 131,
+        "signature": "",
+        "docstring": "Paquete o colección versionada de preguntas."
+      },
+      {
+        "name": "Question",
+        "kind": "class",
+        "line": 134,
+        "end_line": 324,
+        "signature": "",
+        "docstring": "Pregunta del banco central de SABERIA."
+      },
+      {
+        "name": "QuestionOption",
+        "kind": "class",
+        "line": 327,
+        "end_line": 379,
+        "signature": "",
+        "docstring": "Opción de respuesta asociada a una pregunta."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\repositories\\__init__.py",
+    "lines": 17,
+    "imports": [
+      "saberia.persistence.repositories.academic_repository",
+      "saberia.persistence.repositories.game_repository",
+      "saberia.persistence.repositories.package_repository",
+      "saberia.persistence.repositories.question_repository"
+    ],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\persistence\\repositories\\academic_repository.py",
+    "lines": 97,
+    "imports": [
+      "saberia.persistence.models.academic",
+      "sqlalchemy",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "AcademicRepository",
+        "kind": "class",
+        "line": 14,
+        "end_line": 97,
+        "signature": "",
+        "docstring": "Gestiona la taxonomía académica."
+      },
+      {
+        "name": "get_or_create_category",
+        "kind": "function",
+        "line": 18,
+        "end_line": 35,
+        "signature": "session: Session, code: str, name: str",
+        "docstring": ""
+      },
+      {
+        "name": "get_or_create_topic",
+        "kind": "function",
+        "line": 38,
+        "end_line": 66,
+        "signature": "session: Session, category_id: int, code: str, name: str, description: str | None=None",
+        "docstring": ""
+      },
+      {
+        "name": "get_or_create_competency",
+        "kind": "function",
+        "line": 69,
+        "end_line": 97,
+        "signature": "session: Session, topic_id: int, code: str, name: str, description: str | None=None",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\repositories\\game_repository.py",
+    "lines": 277,
+    "imports": [
+      "__future__",
+      "collections.abc",
+      "datetime",
+      "saberia.persistence.models.games",
+      "sqlalchemy",
+      "sqlalchemy.orm",
+      "typing"
+    ],
+    "symbols": [
+      {
+        "name": "GameRepository",
+        "kind": "class",
+        "line": 15,
+        "end_line": 277,
+        "signature": "",
+        "docstring": "Operaciones transaccionales de persistencia para partidas."
+      },
+      {
+        "name": "create_game",
+        "kind": "function",
+        "line": 20,
+        "end_line": 73,
+        "signature": "self, session: Session, *, mode: str, play_style: str, language: str, rng_seed: int, config: dict[str, Any], players: Sequence[dict[str, Any]]",
+        "docstring": "Crea una partida y sus participantes dentro de la sesión recibida.\n\nCada elemento de ``players`` requiere: display_name, age_band,\ndifficulty y timer_seconds. La transacción se confirma desde\n``session_scope`` o desde quien invoque el repositorio."
+      },
+      {
+        "name": "register_turn",
+        "kind": "function",
+        "line": 75,
+        "end_line": 134,
+        "signature": "self, session: Session, *, game_id: int, game_player_id: int, turn_no: int, round_no: int, question_id: int, selected_option_id: int | None, outcome: str, points_awarded: int, response_ms: int | None, hint_used: bool=False, hint_removed: list[int] | None=None, context: dict[str, Any] | None=None",
+        "docstring": "Guarda una respuesta individual, asociada a su ronda."
+      },
+      {
+        "name": "save_round",
+        "kind": "function",
+        "line": 136,
+        "end_line": 194,
+        "signature": "self, session: Session, *, game_id: int, round_no: int",
+        "docstring": "Confirma lógicamente una ronda completa en config_json.\n\nDevuelve True si el límite configurado ya se alcanzó. No finaliza\nla partida: esa decisión queda en manos de la interfaz."
+      },
+      {
+        "name": "finish_game",
+        "kind": "function",
+        "line": 196,
+        "end_line": 217,
+        "signature": "self, session: Session, *, game_id: int",
+        "docstring": "Cierra la partida y conserva el puntaje final de cada jugador."
+      },
+      {
+        "name": "get_game_summary",
+        "kind": "function",
+        "line": 219,
+        "end_line": 277,
+        "signature": "self, session: Session, *, game_id: int",
+        "docstring": "Devuelve estadísticas por participante, incluidos quienes no jugaron."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\repositories\\package_repository.py",
+    "lines": 88,
+    "imports": [
+      "saberia.persistence.models.questions",
+      "sqlalchemy",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "PackageConflictError",
+        "kind": "class",
+        "line": 13,
+        "end_line": 14,
+        "signature": "",
+        "docstring": "Indica que una versión existente tiene otro contenido."
+      },
+      {
+        "name": "PackageRepository",
+        "kind": "class",
+        "line": 17,
+        "end_line": 88,
+        "signature": "",
+        "docstring": "Gestiona fuentes y paquetes versionados."
+      },
+      {
+        "name": "get_or_create_source",
+        "kind": "function",
+        "line": 21,
+        "end_line": 50,
+        "signature": "session: Session, name: str, license_code: str, license_url: str | None=None, attribution_text: str | None=None, url: str | None=None",
+        "docstring": ""
+      },
+      {
+        "name": "get_or_create_package",
+        "kind": "function",
+        "line": 53,
+        "end_line": 88,
+        "signature": "session: Session, package_uid: str, name: str, version: str, source_id: int, checksum_sha256: str",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\persistence\\repositories\\question_repository.py",
+    "lines": 210,
+    "imports": [
+      "collections.abc",
+      "saberia.persistence.models.academic",
+      "saberia.persistence.models.questions",
+      "sqlalchemy",
+      "sqlalchemy.orm"
+    ],
+    "symbols": [
+      {
+        "name": "QuestionRepository",
+        "kind": "class",
+        "line": 21,
+        "end_line": 210,
+        "signature": "",
+        "docstring": "Gestiona preguntas y sus opciones de respuesta."
+      },
+      {
+        "name": "get_by_external_id",
+        "kind": "function",
+        "line": 25,
+        "end_line": 35,
+        "signature": "session: Session, package_id: int, external_id: str",
+        "docstring": ""
+      },
+      {
+        "name": "create_question",
+        "kind": "function",
+        "line": 38,
+        "end_line": 97,
+        "signature": "session: Session, *, package_id: int, competency_id: int, external_id: str, language: str, qtype: str, prompt: str, explanation: str, age_min: int, age_max: int | None, difficulty: int, origin: str, content_hash: str, options: Sequence[Mapping[str, object]], media_path: str | None=None",
+        "docstring": ""
+      },
+      {
+        "name": "publish_question",
+        "kind": "function",
+        "line": 100,
+        "end_line": 145,
+        "signature": "session: Session, question_id: int",
+        "docstring": "Publica una pregunta mediante una acción manual explícita."
+      },
+      {
+        "name": "list_available",
+        "kind": "function",
+        "line": 147,
+        "end_line": 210,
+        "signature": "session: Session, *, age: int, language: str='es', category_code: str | None=None, difficulty: int | None=None, excluded_question_ids: tuple[int, ...]=(), limit: int=100",
+        "docstring": "Consulta preguntas publicadas compatibles con una partida."
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\ui\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\ui\\app.py",
+    "lines": 45,
+    "imports": [
+      "__future__",
+      "flet",
+      "saberia",
+      "saberia.config.settings",
+      "saberia.persistence.database"
+    ],
+    "symbols": [
+      {
+        "name": "_make_button",
+        "kind": "function",
+        "line": 17,
+        "end_line": 20,
+        "signature": "label: str, on_click",
+        "docstring": ""
+      },
+      {
+        "name": "main",
+        "kind": "function",
+        "line": 23,
+        "end_line": 45,
+        "signature": "page: ft.Page",
+        "docstring": ""
+      },
+      {
+        "name": "run_check",
+        "kind": "function",
+        "line": 27,
+        "end_line": 36,
+        "signature": "_event=None",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "src\\saberia\\ui\\components\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "src\\saberia\\ui\\views\\__init__.py",
+    "lines": 1,
+    "imports": [],
+    "symbols": []
+  },
+  {
+    "file": "tests\\test_content.py",
+    "lines": 252,
+    "imports": [
+      "copy",
+      "pytest",
+      "saberia.content.validator"
+    ],
+    "symbols": [
+      {
+        "name": "valid_package",
+        "kind": "function",
+        "line": 11,
+        "end_line": 77,
+        "signature": "",
+        "docstring": "Construye un paquete mínimo válido para las pruebas."
+      },
+      {
+        "name": "test_accepts_valid_package",
+        "kind": "function",
+        "line": 80,
+        "end_line": 84,
+        "signature": "",
+        "docstring": "Un paquete correctamente estructurado no debe generar errores."
+      },
+      {
+        "name": "test_rejects_non_object_package",
+        "kind": "function",
+        "line": 87,
+        "end_line": 93,
+        "signature": "",
+        "docstring": "El contenido principal debe ser un objeto."
+      },
+      {
+        "name": "test_rejects_invalid_package_uuid",
+        "kind": "function",
+        "line": 96,
+        "end_line": 103,
+        "signature": "",
+        "docstring": "El identificador del paquete debe ser un UUID válido."
+      },
+      {
+        "name": "test_rejects_invalid_package_version",
+        "kind": "function",
+        "line": 106,
+        "end_line": 113,
+        "signature": "",
+        "docstring": "La versión debe utilizar el formato X.Y.Z."
+      },
+      {
+        "name": "test_rejects_question_with_missing_competency_path",
+        "kind": "function",
+        "line": 116,
+        "end_line": 126,
+        "signature": "",
+        "docstring": "La ruta de categoría, tema y competencia debe existir."
+      },
+      {
+        "name": "test_allows_same_competency_code_in_different_topics",
+        "kind": "function",
+        "line": 129,
+        "end_line": 137,
+        "signature": "",
+        "docstring": "Un código de competencia puede repetirse en temas distintos."
+      },
+      {
+        "name": "test_rejects_invalid_age_values",
+        "kind": "function",
+        "line": 151,
+        "end_line": 158,
+        "signature": "field, value",
+        "docstring": "Las edades deben ser enteros válidos y no booleanos."
+      },
+      {
+        "name": "test_rejects_age_max_lower_than_age_min",
+        "kind": "function",
+        "line": 161,
+        "end_line": 169,
+        "signature": "",
+        "docstring": "La edad máxima no puede ser inferior a la mínima."
+      },
+      {
+        "name": "test_rejects_invalid_difficulty",
+        "kind": "function",
+        "line": 173,
+        "end_line": 180,
+        "signature": "difficulty",
+        "docstring": "La dificultad debe ser un entero entre 1 y 5."
+      },
+      {
+        "name": "test_rejects_question_without_correct_option",
+        "kind": "function",
+        "line": 183,
+        "end_line": 192,
+        "signature": "",
+        "docstring": "Cada pregunta debe tener exactamente una opción correcta."
+      },
+      {
+        "name": "test_rejects_question_with_multiple_correct_options",
+        "kind": "function",
+        "line": 195,
+        "end_line": 202,
+        "signature": "",
+        "docstring": "No se permiten dos respuestas correctas."
+      },
+      {
+        "name": "test_rejects_true_false_with_more_than_two_options",
+        "kind": "function",
+        "line": 205,
+        "end_line": 219,
+        "signature": "",
+        "docstring": "Las preguntas verdadero/falso deben tener exactamente dos opciones."
+      },
+      {
+        "name": "test_rejects_duplicate_external_ids",
+        "kind": "function",
+        "line": 222,
+        "end_line": 230,
+        "signature": "",
+        "docstring": "Los identificadores de preguntas no deben repetirse."
+      },
+      {
+        "name": "test_rejects_description_over_255_characters",
+        "kind": "function",
+        "line": 233,
+        "end_line": 242,
+        "signature": "",
+        "docstring": "Las descripciones de temas y competencias tienen límite de 255."
+      },
+      {
+        "name": "test_rejects_question_without_options",
+        "kind": "function",
+        "line": 245,
+        "end_line": 252,
+        "signature": "",
+        "docstring": "Una pregunta debe tener entre dos y seis opciones."
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_database.py",
+    "lines": 145,
+    "imports": [
+      "importlib.util",
+      "os",
+      "saberia.config.settings",
+      "saberia.persistence.database",
+      "unittest"
+    ],
+    "symbols": [
+      {
+        "name": "FakeDriverError",
+        "kind": "class",
+        "line": 18,
+        "end_line": 23,
+        "signature": "",
+        "docstring": "Imita las excepciones de SQLAlchemy/PyMySQL: el código va en ``orig.args[0]``."
+      },
+      {
+        "name": "__init__",
+        "kind": "function",
+        "line": 21,
+        "end_line": 23,
+        "signature": "self, code",
+        "docstring": ""
+      },
+      {
+        "name": "fetching",
+        "kind": "function",
+        "line": 26,
+        "end_line": 27,
+        "signature": "version",
+        "docstring": ""
+      },
+      {
+        "name": "failing",
+        "kind": "function",
+        "line": 30,
+        "end_line": 34,
+        "signature": "exc",
+        "docstring": ""
+      },
+      {
+        "name": "_fetch",
+        "kind": "function",
+        "line": 31,
+        "end_line": 32,
+        "signature": "_settings",
+        "docstring": ""
+      },
+      {
+        "name": "ParseVersionTests",
+        "kind": "class",
+        "line": 37,
+        "end_line": 50,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_known_formats",
+        "kind": "function",
+        "line": 38,
+        "end_line": 42,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_unparseable",
+        "kind": "function",
+        "line": 44,
+        "end_line": 46,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_minimum_mariadb_version_constant",
+        "kind": "function",
+        "line": 48,
+        "end_line": 50,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "CheckConnectionVersionTests",
+        "kind": "class",
+        "line": 53,
+        "end_line": 80,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_supported_mariadb_versions",
+        "kind": "function",
+        "line": 54,
+        "end_line": 65,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_old_mariadb_versions_are_rejected",
+        "kind": "function",
+        "line": 67,
+        "end_line": 75,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_unparseable_version",
+        "kind": "function",
+        "line": 77,
+        "end_line": 80,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "CheckConnectionFailureTests",
+        "kind": "class",
+        "line": 83,
+        "end_line": 117,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_error_codes_are_classified",
+        "kind": "function",
+        "line": 84,
+        "end_line": 96,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_os_errors_mean_unreachable",
+        "kind": "function",
+        "line": 98,
+        "end_line": 101,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_missing_driver",
+        "kind": "function",
+        "line": 103,
+        "end_line": 106,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_unexpected_error_never_raises_and_never_leaks_password",
+        "kind": "function",
+        "line": 108,
+        "end_line": 117,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "BuildUrlTests",
+        "kind": "class",
+        "line": 121,
+        "end_line": 131,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_url_uses_pymysql_and_utf8mb4_and_hides_password",
+        "kind": "function",
+        "line": 122,
+        "end_line": 126,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_special_characters_in_password_are_preserved",
+        "kind": "function",
+        "line": 128,
+        "end_line": 131,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "RealMySqlIntegrationTests",
+        "kind": "class",
+        "line": 138,
+        "end_line": 141,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_real_connection",
+        "kind": "function",
+        "line": 139,
+        "end_line": 141,
+        "signature": "self",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_domain.py",
+    "lines": 257,
+    "imports": [
+      "pytest",
+      "saberia.domain.entities",
+      "saberia.domain.enums"
+    ],
+    "symbols": [
+      {
+        "name": "make_question",
+        "kind": "function",
+        "line": 20,
+        "end_line": 38,
+        "signature": "**overrides",
+        "docstring": "Construye una pregunta válida para reutilizarla en las pruebas."
+      },
+      {
+        "name": "test_player_creation",
+        "kind": "function",
+        "line": 46,
+        "end_line": 52,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_player_rejects_age_below_four",
+        "kind": "function",
+        "line": 55,
+        "end_line": 57,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_player_rejects_empty_name",
+        "kind": "function",
+        "line": 60,
+        "end_line": 62,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_player_rejects_non_integer_age",
+        "kind": "function",
+        "line": 65,
+        "end_line": 67,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_creation",
+        "kind": "function",
+        "line": 75,
+        "end_line": 80,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_allowed_age",
+        "kind": "function",
+        "line": 83,
+        "end_line": 90,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_with_open_age_range",
+        "kind": "function",
+        "line": 93,
+        "end_line": 98,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_rejects_missing_correct_option",
+        "kind": "function",
+        "line": 101,
+        "end_line": 103,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_rejects_duplicate_options",
+        "kind": "function",
+        "line": 106,
+        "end_line": 113,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_true_false_question_requires_two_options",
+        "kind": "function",
+        "line": 116,
+        "end_line": 125,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_correct_answer_record",
+        "kind": "function",
+        "line": 133,
+        "end_line": 145,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_answer_record_with_hint",
+        "kind": "function",
+        "line": 148,
+        "end_line": 158,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_skipped_answer_has_no_selected_option",
+        "kind": "function",
+        "line": 161,
+        "end_line": 171,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_timeout_answer_has_no_selected_option",
+        "kind": "function",
+        "line": 174,
+        "end_line": 183,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_answer_record_rejects_negative_time",
+        "kind": "function",
+        "line": 186,
+        "end_line": 194,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_answer_record_requires_selected_option",
+        "kind": "function",
+        "line": 197,
+        "end_line": 205,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_game_session_creation",
+        "kind": "function",
+        "line": 213,
+        "end_line": 221,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_game_session_accepts_up_to_eight_players",
+        "kind": "function",
+        "line": 224,
+        "end_line": 230,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_game_session_rejects_one_player",
+        "kind": "function",
+        "line": 233,
+        "end_line": 235,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_game_session_rejects_duplicate_players",
+        "kind": "function",
+        "line": 238,
+        "end_line": 240,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_game_session_registers_question",
+        "kind": "function",
+        "line": 243,
+        "end_line": 248,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_game_session_rejects_repeated_question",
+        "kind": "function",
+        "line": 251,
+        "end_line": 257,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_package_loader.py",
+    "lines": 112,
+    "imports": [
+      "json",
+      "pytest",
+      "saberia.content.package_loader"
+    ],
+    "symbols": [
+      {
+        "name": "valid_package",
+        "kind": "function",
+        "line": 11,
+        "end_line": 66,
+        "signature": "",
+        "docstring": "Construye un paquete mínimo válido para las pruebas."
+      },
+      {
+        "name": "test_loads_valid_json_package",
+        "kind": "function",
+        "line": 69,
+        "end_line": 80,
+        "signature": "tmp_path",
+        "docstring": "Carga correctamente un paquete JSON válido."
+      },
+      {
+        "name": "test_rejects_invalid_json",
+        "kind": "function",
+        "line": 83,
+        "end_line": 89,
+        "signature": "tmp_path",
+        "docstring": "Rechaza archivos cuyo contenido no es JSON válido."
+      },
+      {
+        "name": "test_rejects_package_with_validation_errors",
+        "kind": "function",
+        "line": 92,
+        "end_line": 104,
+        "signature": "tmp_path",
+        "docstring": "Rechaza paquetes JSON que incumplen el contrato."
+      },
+      {
+        "name": "test_rejects_missing_file",
+        "kind": "function",
+        "line": 107,
+        "end_line": 112,
+        "signature": "tmp_path",
+        "docstring": "Informa cuando el archivo solicitado no existe."
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_persistence_integration.py",
+    "lines": 230,
+    "imports": [
+      "os",
+      "pytest",
+      "saberia.config.settings",
+      "saberia.persistence.database",
+      "saberia.persistence.models",
+      "sqlalchemy",
+      "sqlalchemy.exc",
+      "sqlalchemy.orm",
+      "uuid"
+    ],
+    "symbols": [
+      {
+        "name": "session_factory",
+        "kind": "function",
+        "line": 42,
+        "end_line": 68,
+        "signature": "",
+        "docstring": "Proporciona sesiones aisladas mediante una transacción externa."
+      },
+      {
+        "name": "test_persistencia_de_taxonomia_pregunta_y_partida",
+        "kind": "function",
+        "line": 71,
+        "end_line": 192,
+        "signature": "session_factory",
+        "docstring": "Comprueba la persistencia de un recorrido completo de datos."
+      },
+      {
+        "name": "test_restriccion_check_de_age_band",
+        "kind": "function",
+        "line": 195,
+        "end_line": 208,
+        "signature": "session_factory",
+        "docstring": "Comprueba que MariaDB aplique una restricción CHECK del modelo."
+      },
+      {
+        "name": "test_reversion_automatica_ante_excepcion",
+        "kind": "function",
+        "line": 211,
+        "end_line": 230,
+        "signature": "session_factory",
+        "docstring": "Comprueba que session_scope revierta los cambios ante una excepción."
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_project_config.py",
+    "lines": 88,
+    "imports": [
+      "importlib",
+      "pathlib",
+      "re",
+      "saberia",
+      "saberia.config.settings",
+      "tomllib",
+      "unittest"
+    ],
+    "symbols": [
+      {
+        "name": "PyprojectTests",
+        "kind": "class",
+        "line": 18,
+        "end_line": 40,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "setUp",
+        "kind": "function",
+        "line": 19,
+        "end_line": 21,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_required_dependencies_are_declared_with_upper_bounds",
+        "kind": "function",
+        "line": 23,
+        "end_line": 30,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_pymysql_includes_rsa_extra_for_mysql8_auth",
+        "kind": "function",
+        "line": 32,
+        "end_line": 34,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_python_version_entry_point_and_version",
+        "kind": "function",
+        "line": 36,
+        "end_line": 40,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "EnvExampleTests",
+        "kind": "class",
+        "line": 43,
+        "end_line": 61,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_example_is_valid_and_complete",
+        "kind": "function",
+        "line": 44,
+        "end_line": 61,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "StructureTests",
+        "kind": "class",
+        "line": 64,
+        "end_line": 84,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_planned_packages_are_importable_without_flet_or_sqlalchemy",
+        "kind": "function",
+        "line": 65,
+        "end_line": 84,
+        "signature": "self",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_rules.py",
+    "lines": 174,
+    "imports": [
+      "pytest",
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.domain.rules"
+    ],
+    "symbols": [
+      {
+        "name": "make_question",
+        "kind": "function",
+        "line": 16,
+        "end_line": 31,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "make_record",
+        "kind": "function",
+        "line": 34,
+        "end_line": 46,
+        "signature": "status, used_hint=False",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_allowed_for_player",
+        "kind": "function",
+        "line": 52,
+        "end_line": 53,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_question_rejected_for_player_outside_age_range",
+        "kind": "function",
+        "line": 56,
+        "end_line": 58,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_correct_answer",
+        "kind": "function",
+        "line": 64,
+        "end_line": 65,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_incorrect_answer",
+        "kind": "function",
+        "line": 68,
+        "end_line": 69,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_invalid_option_is_rejected",
+        "kind": "function",
+        "line": 72,
+        "end_line": 74,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_score_calculation",
+        "kind": "function",
+        "line": 89,
+        "end_line": 90,
+        "signature": "status, expected",
+        "docstring": ""
+      },
+      {
+        "name": "test_correct_answer_is_evaluable",
+        "kind": "function",
+        "line": 96,
+        "end_line": 97,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_incorrect_answer_is_evaluable",
+        "kind": "function",
+        "line": 100,
+        "end_line": 101,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_answer_with_hint_is_not_evaluable",
+        "kind": "function",
+        "line": 104,
+        "end_line": 105,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_skipped_answer_is_not_evaluable",
+        "kind": "function",
+        "line": 108,
+        "end_line": 109,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_timeout_answer_is_not_evaluable",
+        "kind": "function",
+        "line": 112,
+        "end_line": 113,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_competency_requires_five_evaluable_answers",
+        "kind": "function",
+        "line": 116,
+        "end_line": 128,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_competency_classified_as_strength",
+        "kind": "function",
+        "line": 131,
+        "end_line": 139,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_competency_classified_as_needs_improvement",
+        "kind": "function",
+        "line": 142,
+        "end_line": 151,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_competency_classified_as_developing",
+        "kind": "function",
+        "line": 154,
+        "end_line": 162,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_hint_does_not_count_toward_competency_minimum",
+        "kind": "function",
+        "line": 165,
+        "end_line": 174,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_score_manager.py",
+    "lines": 42,
+    "imports": [
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.engine.score_manager"
+    ],
+    "symbols": [
+      {
+        "name": "record",
+        "kind": "function",
+        "line": 8,
+        "end_line": 17,
+        "signature": "player_id, question_id, status, used_hint=False",
+        "docstring": ""
+      },
+      {
+        "name": "test_player_summary_counts_answers_points_and_hints",
+        "kind": "function",
+        "line": 20,
+        "end_line": 33,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_unplayed_player_appears_with_zero_values",
+        "kind": "function",
+        "line": 36,
+        "end_line": 42,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_settings.py",
+    "lines": 118,
+    "imports": [
+      "pathlib",
+      "saberia.config.settings",
+      "tempfile",
+      "unittest"
+    ],
+    "symbols": [
+      {
+        "name": "LoadSettingsTests",
+        "kind": "class",
+        "line": 8,
+        "end_line": 81,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_defaults_when_nothing_is_configured",
+        "kind": "function",
+        "line": 9,
+        "end_line": 15,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_environment_overrides_defaults",
+        "kind": "function",
+        "line": 17,
+        "end_line": 37,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_variables_without_prefix_are_ignored",
+        "kind": "function",
+        "line": 39,
+        "end_line": 41,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_env_file_is_read_and_environment_wins",
+        "kind": "function",
+        "line": 43,
+        "end_line": 52,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_missing_env_file_is_not_an_error",
+        "kind": "function",
+        "line": 54,
+        "end_line": 57,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_invalid_port_is_reported",
+        "kind": "function",
+        "line": 59,
+        "end_line": 64,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_all_errors_are_reported_together",
+        "kind": "function",
+        "line": 66,
+        "end_line": 72,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_password_never_leaks_in_errors_or_repr",
+        "kind": "function",
+        "line": 74,
+        "end_line": 81,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "ParseEnvFileTests",
+        "kind": "class",
+        "line": 84,
+        "end_line": 114,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "_parse",
+        "kind": "function",
+        "line": 85,
+        "end_line": 89,
+        "signature": "self, content",
+        "docstring": ""
+      },
+      {
+        "name": "test_comments_blank_lines_export_and_quotes",
+        "kind": "function",
+        "line": 91,
+        "end_line": 111,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_value_may_contain_equals_sign",
+        "kind": "function",
+        "line": 113,
+        "end_line": 114,
+        "signature": "self",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_turn_manager.py",
+    "lines": 96,
+    "imports": [
+      "pytest",
+      "saberia.domain.entities",
+      "saberia.domain.enums",
+      "saberia.domain.game_config",
+      "saberia.engine.turn_manager"
+    ],
+    "symbols": [
+      {
+        "name": "make_game",
+        "kind": "function",
+        "line": 11,
+        "end_line": 16,
+        "signature": "mode=GameEndMode.FREE, target=None",
+        "docstring": ""
+      },
+      {
+        "name": "test_turn_order_advances_and_round_can_be_saved",
+        "kind": "function",
+        "line": 19,
+        "end_line": 34,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_round_cannot_be_saved_before_all_players_finish",
+        "kind": "function",
+        "line": 37,
+        "end_line": 43,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_turn_cannot_be_completed_out_of_order",
+        "kind": "function",
+        "line": 46,
+        "end_line": 51,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_round_limit_is_reported_after_saving_configured_rounds",
+        "kind": "function",
+        "line": 54,
+        "end_line": 64,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_questions_per_player_limit_is_reported_after_round",
+        "kind": "function",
+        "line": 67,
+        "end_line": 74,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_manual_finish_can_happen_during_open_round",
+        "kind": "function",
+        "line": 77,
+        "end_line": 85,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "test_free_mode_has_no_automatic_limit",
+        "kind": "function",
+        "line": 88,
+        "end_line": 96,
+        "signature": "",
+        "docstring": ""
+      }
+    ]
+  },
+  {
+    "file": "tests\\test_ui_smoke.py",
+    "lines": 136,
+    "imports": [
+      "importlib",
+      "saberia.config.settings",
+      "saberia.persistence.database",
+      "sys",
+      "types",
+      "unittest",
+      "unittest.mock"
+    ],
+    "symbols": [
+      {
+        "name": "make_flet_stub",
+        "kind": "function",
+        "line": 17,
+        "end_line": 48,
+        "signature": "*, with_run=True",
+        "docstring": ""
+      },
+      {
+        "name": "Control",
+        "kind": "class",
+        "line": 20,
+        "end_line": 23,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "__init__",
+        "kind": "function",
+        "line": 21,
+        "end_line": 23,
+        "signature": "self, *args, **kwargs",
+        "docstring": ""
+      },
+      {
+        "name": "Text",
+        "kind": "class",
+        "line": 25,
+        "end_line": 26,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "Button",
+        "kind": "class",
+        "line": 28,
+        "end_line": 29,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "FontWeight",
+        "kind": "class",
+        "line": 31,
+        "end_line": 32,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "Page",
+        "kind": "class",
+        "line": 34,
+        "end_line": 35,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "FakePage",
+        "kind": "class",
+        "line": 51,
+        "end_line": 61,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "__init__",
+        "kind": "function",
+        "line": 52,
+        "end_line": 55,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "add",
+        "kind": "function",
+        "line": 57,
+        "end_line": 58,
+        "signature": "self, *controls",
+        "docstring": ""
+      },
+      {
+        "name": "update",
+        "kind": "function",
+        "line": 60,
+        "end_line": 61,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "WindowTests",
+        "kind": "class",
+        "line": 64,
+        "end_line": 106,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "setUp",
+        "kind": "function",
+        "line": 65,
+        "end_line": 72,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "_texts",
+        "kind": "function",
+        "line": 74,
+        "end_line": 75,
+        "signature": "self, page",
+        "docstring": ""
+      },
+      {
+        "name": "test_window_shows_connection_result",
+        "kind": "function",
+        "line": 77,
+        "end_line": 88,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_window_shows_configuration_errors",
+        "kind": "function",
+        "line": 90,
+        "end_line": 94,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_button_repeats_the_check",
+        "kind": "function",
+        "line": 96,
+        "end_line": 106,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "EntryPointTests",
+        "kind": "class",
+        "line": 109,
+        "end_line": 132,
+        "signature": "",
+        "docstring": ""
+      },
+      {
+        "name": "_run_with",
+        "kind": "function",
+        "line": 110,
+        "end_line": 116,
+        "signature": "self, stub",
+        "docstring": ""
+      },
+      {
+        "name": "test_uses_ft_run_when_available",
+        "kind": "function",
+        "line": 118,
+        "end_line": 121,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_missing_flet_gives_a_clear_message",
+        "kind": "function",
+        "line": 123,
+        "end_line": 127,
+        "signature": "self",
+        "docstring": ""
+      },
+      {
+        "name": "test_falls_back_to_ft_app",
+        "kind": "function",
+        "line": 129,
+        "end_line": 132,
+        "signature": "self",
+        "docstring": ""
+      }
+    ]
+  }
+]

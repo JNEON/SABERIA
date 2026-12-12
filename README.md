@@ -185,3 +185,7 @@ SABERIA/
 
 Un niño de 9 años y dos adultos mayores de 30, priorizando matemáticas (franjas de edad 7-9 y
 18+). Ver [arquitectura](docs/architecture.md#8-banco-inicial-de-prueba).
+
+## Autor
+
+Desarrollado por **JNEON** — [GitHub](https://github.com/JNEON/SABERIA)

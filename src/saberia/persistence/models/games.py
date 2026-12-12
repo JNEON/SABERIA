@@ -292,6 +292,11 @@ class GameTurn(Base):
             "turn_no",
             name="uq_game_turns_game_turn_no",
         ),
+        Index(
+            "ix_game_turns_game_round",
+            "game_id",
+            "round_no",
+        ),
         ForeignKeyConstraint(
             ["game_id", "game_player_id"],
             ["game_players.game_id", "game_players.id"],
@@ -349,6 +354,12 @@ class GameTurn(Base):
     turn_no: Mapped[int] = mapped_column(
         SMALLINT(unsigned=True),
         nullable=False,
+    )
+
+    round_no: Mapped[int] = mapped_column(
+        SMALLINT(unsigned=True),
+        nullable=False,
+        default=1,
     )
 
     question_id: Mapped[int] = mapped_column(

@@ -1,0 +1,6 @@
+﻿INVENTARIO SABERIA
+Fecha: 2026-12-10 22:45:57
+Raíz: C:\xampp\htdocs\xampp\SABERIA
+Carpetas: 35
+Archivos: 105
+Archivos Python: 63
