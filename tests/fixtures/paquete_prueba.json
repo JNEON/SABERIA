@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.1",
+  "package": {
+    "package_uid": "8d4a2c10-7b61-4e32-9a51-6f8c3d2e1a90",
+    "name": "Paquete de prueba SABERIA",
+    "version": "1.0.0"
+  },
+  "source": {
+    "name": "Contenido propio SABERIA",
+    "license_code": "OWN",
+    "attribution_text": "Contenido creado para pruebas del proyecto SABERIA."
+  },
+  "taxonomy": {
+    "categories": [
+      {
+        "code": "MAT",
+        "name": "Matemáticas",
+        "topics": [
+          {
+            "code": "ARITH",
+            "name": "Aritmética",
+            "competencies": [
+              {
+                "code": "SUM",
+                "name": "Adición"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "external_id": "MAT-001",
+      "category_code": "MAT",
+      "topic_code": "ARITH",
+      "competency_code": "SUM",
+      "language": "es",
+      "qtype": "single_choice",
+      "prompt": "¿Cuánto es 5 + 3?",
+      "explanation": "Cinco más tres es igual a ocho.",
+      "age_min": 7,
+      "age_max": 9,
+      "difficulty": 1,
+      "origin": "own",
+      "options": [
+        {"text": "6", "is_correct": false},
+        {"text": "7", "is_correct": false},
+        {"text": "8", "is_correct": true},
+        {"text": "9", "is_correct": false}
+      ]
+    },
+    {
+      "external_id": "MAT-002",
+      "category_code": "MAT",
+      "topic_code": "ARITH",
+      "competency_code": "SUM",
+      "language": "es",
+      "qtype": "single_choice",
+      "prompt": "¿Cuánto es 10 + 4?",
+      "explanation": "Diez más cuatro es igual a catorce.",
+      "age_min": 7,
+      "age_max": 9,
+      "difficulty": 1,
+      "origin": "own",
+      "options": [
+        {"text": "12", "is_correct": false},
+        {"text": "13", "is_correct": false},
+        {"text": "14", "is_correct": true},
+        {"text": "15", "is_correct": false}
+      ]
+    }
+  ]
+}
