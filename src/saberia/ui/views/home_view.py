@@ -7,7 +7,7 @@ from collections.abc import Callable
 import flet as ft
 
 from saberia.application.dto import SavedGameSummaryDTO
-from saberia.ui.components.widgets import build_card, build_header, make_border, make_button
+from saberia.ui.components.widgets import build_card, make_border, make_button
 from saberia.ui.theme import (
     BG_SUBTLE,
     BORDER_LIGHT,
@@ -47,7 +47,19 @@ def build_home_controls(
     status_text.color = SUCCESS_COLOR if connection_ok else DANGER_COLOR
     status_text.size = 14
 
-    header = build_header("SABERIA", "Juego educativo familiar · Versión 0.1.0")
+    header = ft.Row(
+        spacing=10,
+        vertical_alignment=ft.CrossAxisAlignment.BASELINE,
+        controls=[
+            ft.Text("SABERIA", size=30, weight=ft.FontWeight.BOLD, color=TEXT_PRIMARY),
+            ft.Text(
+                "· JNEON",
+                size=13,
+                weight=ft.FontWeight.W_500,
+                color=TEXT_SECONDARY,
+            ),
+        ],
+    )
 
     db_actions: list[ft.Control] = [recheck_btn]
     if connection_ok:

@@ -8,7 +8,12 @@ import sys
 
 def run() -> None:
     """Inicia la aplicación SABERIA en escritorio o en modo web."""
-    import flet as ft
+    try:
+        import flet as ft
+    except ModuleNotFoundError as exc:
+        raise SystemExit(
+            "No se encontró la librería 'flet'. Instálala con: pip install flet"
+        ) from exc
 
     from saberia.ui.app import main as app_main
 

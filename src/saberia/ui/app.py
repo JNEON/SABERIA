@@ -13,7 +13,7 @@ from saberia.persistence.database import (
     create_engine_from_settings,
     create_session_factory,
 )
-from saberia.ui.theme import BG_CANVAS, DANGER_COLOR
+from saberia.ui.theme import BG_CANVAS, DANGER_COLOR, TEXT_SECONDARY
 from saberia.ui.views.game_view import GameViewController
 from saberia.ui.views.home_view import build_home_controls
 from saberia.ui.views.results_view import build_results_view
@@ -23,42 +23,51 @@ CHECKING_TEXT = "Comprobando conexión con MySQL…"
 
 
 def firma_desarrollador() -> ft.Control:
-    """Construye el pie de página con la firma del desarrollador."""
+    """Pie de página con descripción a la izquierda y firma del desarrollador a la derecha."""
     padding_cls = getattr(ft, "Padding", None)
-    top_bottom_padding = (
-        padding_cls.only(top=10, bottom=5)
+    footer_padding = (
+        padding_cls.only(top=12, bottom=6)
         if padding_cls is not None and hasattr(padding_cls, "only")
         else None
     )
-    text_btn_cls = getattr(ft, "TextButton", None)
-    link_control: ft.Control
-    if text_btn_cls is not None:
-        try:
-            link_control = text_btn_cls(
-                "JNEON",
-                url="https://github.com",
-                style=ft.ButtonStyle(padding=0, color="#1D4ED8"),
-            )
-        except TypeError:
-            link_control = text_btn_cls("JNEON")
+
+    left_info = ft.Text(
+        "Juego educativo familiar · Versión 0.1.0",
+        size=12,
+        color=TEXT_SECONDARY,
+    )
+
+    text_span_cls = getattr(ft, "TextSpan", None)
+    text_style_cls = getattr(ft, "TextStyle", None)
+    if text_span_cls is not None and text_style_cls is not None:
+        right_signature = ft.Text(
+            size=12,
+            color=TEXT_SECONDARY,
+            spans=[
+                text_span_cls("Desarrollado por "),
+                text_span_cls(
+                    "JNEON",
+                    url="https://github.com/JNEON/SABERIA",
+                    style=text_style_cls(
+                        color="#1D4ED8",
+                        weight=ft.FontWeight.BOLD,
+                    ),
+                ),
+            ],
+        )
     else:
-        link_control = ft.Text("JNEON", size=12, color="#1D4ED8")
+        right_signature = ft.Text("Desarrollado por JNEON", size=12, color=TEXT_SECONDARY)
 
     return ft.Container(
-        padding=top_bottom_padding,
+        padding=footer_padding,
         content=ft.Row(
-            alignment=ft.MainAxisAlignment.CENTER,
-            spacing=2,
-            controls=[
-                ft.Text(
-                    "Desarrollado por ",
-                    size=12,
-                    color="#64748B",
-                ),
-                link_control,
-            ],
+            wrap=True,
+            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+            controls=[left_info, right_signature],
         ),
     )
+
 
 def main(page: ft.Page) -> None:
     page.title = "SABERIA"
@@ -94,8 +103,9 @@ def main(page: ft.Page) -> None:
         page.add(shell)
 
     def _set_page_controls(controls: list[ft.Control]) -> None:
-        all_controls = [global_error, *controls] if global_error.value else controls
+        all_controls = [global_error, *controls] if global_error.value else list(controls)
         if shell is not None:
+            all_controls.append(firma_desarrollador())
             shell.content = ft.Column(
                 spacing=16,
                 tight=True,
