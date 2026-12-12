@@ -3,10 +3,19 @@
 
 from collections.abc import Mapping, Sequence
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, selectinload
 
-from saberia.persistence.models.questions import Question, QuestionOption
+from saberia.persistence.models.academic import (
+    Category,
+    Competency,
+    Topic,
+)
+from saberia.persistence.models.questions import (
+    Question,
+    QuestionOption,
+    QuestionPackage,
+)
 
 
 class QuestionRepository:
@@ -134,3 +143,68 @@ class QuestionRepository:
         session.flush()
 
         return question
+    @staticmethod
+    def list_available(
+        session: Session,
+        *,
+        age: int,
+        language: str = "es",
+        category_code: str | None = None,
+        difficulty: int | None = None,
+        excluded_question_ids: tuple[int, ...] = (),
+        limit: int = 100,
+    ) -> list[Question]:
+        """Consulta preguntas publicadas compatibles con una partida."""
+
+        if isinstance(age, bool) or not isinstance(age, int) or age < 4:
+            raise ValueError("La edad debe ser un entero igual o superior a 4.")
+
+        if not language.strip():
+            raise ValueError("El idioma es obligatorio.")
+
+        if limit < 1:
+            raise ValueError("El límite debe ser mayor que cero.")
+
+        statement = (
+            select(Question)
+            .join(Question.competency)
+            .join(Competency.topic)
+            .join(Topic.category)
+            .options(
+                selectinload(Question.options),
+                selectinload(Question.competency)
+                .selectinload(Competency.topic)
+                .selectinload(Topic.category),
+                selectinload(Question.package)
+                .selectinload(QuestionPackage.source),
+            )
+            .where(
+                Question.status == "published",
+                Question.language == language,
+                Question.age_min <= age,
+                or_(
+                    Question.age_max.is_(None),
+                    Question.age_max >= age,
+                ),
+            )
+        )
+
+        if category_code is not None:
+            statement = statement.where(Category.code == category_code)
+
+        if difficulty is not None:
+            if difficulty not in range(1, 6):
+                raise ValueError("La dificultad debe estar entre 1 y 5.")
+
+            statement = statement.where(
+                Question.difficulty == difficulty
+            )
+
+        if excluded_question_ids:
+            statement = statement.where(
+                Question.id.not_in(excluded_question_ids)
+            )
+
+        statement = statement.order_by(Question.id).limit(limit)
+
+        return list(session.scalars(statement).unique().all())
